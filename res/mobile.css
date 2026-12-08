@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Mobile-only overrides for the iSLU Portal.
+   Everything in this file is inside media queries, so desktop/tablet
+   layouts (>= 768px) are unaffected.
+   ========================================================================== */
+
+:root {
+    /* Set by res/mobile.js to the real rendered header height. */
+    --header-height: 64px;
+}
+
+/* --- Header: keep logo, bell, avatar and caret inside small screens --- */
+@media (max-width: 767px) {
+    header {
+        padding: 8px 10px;
+    }
+
+    .header-logo-img {
+        height: 34px;
+    }
+
+    .mobile-menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+        margin-right: 8px;
+    }
+
+    .notif-bell-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .user-profile-badge {
+        min-height: 44px;
+        gap: 6px;
+        padding: 4px 6px;
+    }
+
+    .user-wrapper .user-meta {
+        min-width: 0;
+        max-width: 96px;
+    }
+
+    .user-name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        display: inline-block;
+    }
+
+    .header-right {
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    /* Dropdowns: pin to the viewport so they never overflow the screen edges */
+    .notif-dropdown.open,
+    .user-dropdown.open {
+        position: fixed;
+        top: calc(var(--header-height) + 4px);
+        left: 8px;
+        right: 8px;
+        width: auto;
+        min-width: 0;
+        max-width: calc(100vw - 16px);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .notif-dropdown.open {
+        top: calc(var(--header-height) + 6px);
+    }
+
+    .notif-dropdown {
+        width: auto;
+    }
+
+    .notif-item {
+        overflow-wrap: break-word;
+    }
+
+    .alert-title,
+    .alert-link {
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+
+    /* Any remaining wide table can at least be swiped instead of clipped */
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Avatar + caret only on pages with the dropdown menu; the name does not
+       fit next to logo/bell/hamburger. Scoped to .user-wrapper so pages with
+       a different badge layout keep their extra links visible. */
+    .user-wrapper .user-meta {
+        display: none;
+    }
+
+    /* Pages without .user-wrapper (e.g. request-document) hide just the name
+       and keep the rest of the badge (e.g. the logout link) visible. */
+    .user-profile-badge:not(.user-wrapper *) .user-name {
+        display: none;
+    }
+
+    .user-profile-badge {
+        gap: 4px;
+        padding: 4px;
+    }
+}
+
+/* --- Floating "Back to Top" button (pages that have one) --- */
+@media (max-width: 767px) {
+    .back-to-top-btn {
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        padding: 10px 12px;
+        z-index: 80;
+    }
+
+    .back-to-top-btn .btt-label {
+        display: none;
+    }
+}
