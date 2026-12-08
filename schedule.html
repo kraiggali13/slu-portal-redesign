@@ -601,6 +601,152 @@
                 font-size: 9.5px;
             }
         }
+
+        /* --- MOBILE AGENDA VIEW (<= 600px): day-by-day list replaces the grid --- */
+        .agenda-view {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .weekly-grid-wrapper {
+                display: none;
+            }
+
+            .agenda-view {
+                display: block;
+                padding: 12px;
+            }
+
+            .day-selector {
+                display: flex;
+                gap: 6px;
+                margin-bottom: 12px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .day-selector::-webkit-scrollbar {
+                display: none;
+            }
+
+            .day-btn {
+                flex: 1 0 auto;
+                min-width: 44px;
+                min-height: 44px;
+                padding: 8px 10px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #f8fafc;
+                color: #1e293b;
+                font-size: 12px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .day-btn.today {
+                border-color: var(--gold-accent);
+                box-shadow: inset 0 -3px 0 var(--gold-accent);
+            }
+
+            .day-btn.active {
+                background: var(--navy-primary);
+                border-color: var(--navy-primary);
+                color: var(--gold-accent);
+            }
+
+            .agenda-empty {
+                padding: 18px 10px;
+                text-align: center;
+                font-size: 12.5px;
+                color: #64748b;
+                font-style: italic;
+            }
+
+            .agenda-item {
+                display: flex;
+                gap: 12px;
+                align-items: flex-start;
+                background: #ffffff;
+                border: 1px solid #cbd5e1;
+                border-left: 4px solid var(--navy-primary);
+                border-radius: 6px;
+                padding: 10px 12px;
+                margin-bottom: 10px;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            }
+
+            .agenda-time {
+                flex-shrink: 0;
+                min-width: 74px;
+                font-size: 11.5px;
+                font-weight: bold;
+                color: var(--navy-primary);
+                line-height: 1.35;
+                white-space: nowrap;
+            }
+
+            .agenda-time .agenda-end {
+                display: block;
+                color: #64748b;
+                font-weight: normal;
+                font-size: 10.5px;
+            }
+
+            .agenda-body {
+                min-width: 0;
+                flex: 1;
+            }
+
+            .agenda-code {
+                font-size: 13px;
+                font-weight: bold;
+                color: #0f172a;
+            }
+
+            .agenda-desc {
+                font-size: 12px;
+                color: #475569;
+                margin-top: 2px;
+                overflow-wrap: break-word;
+            }
+
+            .agenda-room {
+                display: inline-block;
+                margin-top: 6px;
+                font-size: 11px;
+                font-weight: bold;
+                color: #0369a1;
+                background: #e0f2fe;
+                padding: 3px 8px;
+                border-radius: 4px;
+            }
+
+            .agenda-room.online {
+                color: #5b21b6;
+                background: #ede9fe;
+            }
+
+            /* Keep the course-list table usable: scroll instead of clipping */
+            .table-wrapper {
+                position: relative;
+            }
+
+            .courses-table {
+                min-width: 620px;
+            }
+
+            .table-wrapper::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 28px;
+                background: linear-gradient(to right, rgba(255,255,255,0), rgba(15,23,42,0.10));
+                pointer-events: none;
+            }
+        }
     </style>
     <link rel="stylesheet" href="res/mobile.css">
     <script src="res/mobile.js" defer></script>
@@ -772,6 +918,10 @@
                         <tbody id="weeklyBody"></tbody>
                     </table>
                 </div>
+                <div class="agenda-view" id="agendaView">
+                    <div class="day-selector" id="daySelector" role="tablist" aria-label="Select day"></div>
+                    <div class="agenda-list" id="agendaList"></div>
+                </div>
             </div>
 
             <footer>
@@ -787,12 +937,12 @@
 
             // Times are 24-hour "H:MM". Edit this list and the weekly view updates itself.
             const classes = [
-                { code: "IT 411",     room: "ONLINE", days: ["Tue", "Thu", "Sat"], start: "17:30", end: "18:30" },
-                { code: "IT 412",     room: "D511",   days: ["Mon", "Wed", "Fri"], start: "12:30", end: "13:30" },
-                { code: "FOR LANG 1", room: "D412",   days: ["Tue", "Thu", "Sat"], start: "11:30", end: "12:30" },
-                { code: "ITE 14",     room: "D507",   days: ["Mon", "Wed", "Fri"], start: "13:30", end: "14:30" },
-                { code: "ITE 30",     room: "D606",   days: ["Tue", "Thu", "Sat"], start: "13:30", end: "14:30" },
-                { code: "CFE 106A",   room: "ONLINE", days: ["Thu"],               start: "9:00",  end: "10:30" }
+                { code: "IT 411",     desc: "IT PROJECT 2",                          room: "ONLINE", days: ["Tue", "Thu", "Sat"], start: "17:30", end: "18:30" },
+                { code: "IT 412",     desc: "IT RESOURCE MANAGEMENT",               room: "D511",   days: ["Mon", "Wed", "Fri"], start: "12:30", end: "13:30" },
+                { code: "FOR LANG 1", desc: "FOREIGN LANGUAGE 1",                   room: "D412",   days: ["Tue", "Thu", "Sat"], start: "11:30", end: "12:30" },
+                { code: "ITE 14",     desc: "UX CONCEPTS AND DESIGN",               room: "D507",   days: ["Mon", "Wed", "Fri"], start: "13:30", end: "14:30" },
+                { code: "ITE 30",     desc: "INFORMATION TECHNOLOGY CERTIFICATION REVIEW", room: "D606", days: ["Tue", "Thu", "Sat"], start: "13:30", end: "14:30" },
+                { code: "CFE 106A",   desc: "EMBRACING THE CICM MISSION",            room: "ONLINE", days: ["Thu"],               start: "9:00",  end: "10:30" }
             ];
 
             const columns = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]; // Sunday column removed
@@ -851,6 +1001,71 @@
                     const cell = row.children[colIndex];
                     if (cell) cell.classList.add("current-day-highlight");
                 });
+            }
+
+            // --- Mobile agenda view (<= 600px): one day at a time ---
+            const agendaView = document.getElementById("agendaView");
+            const daySelector = document.getElementById("daySelector");
+            const agendaList = document.getElementById("agendaList");
+
+            if (agendaView && daySelector && agendaList) {
+                const todayName = daysMap[new Date().getDay()];
+                const initialDay = columns.includes(todayName) ? todayName : columns[0];
+                let selectedDay = initialDay;
+
+                columns.forEach(day => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "day-btn" + (day === todayName ? " today" : "");
+                    btn.textContent = day;
+                    btn.setAttribute("role", "tab");
+                    btn.setAttribute("aria-selected", day === initialDay ? "true" : "false");
+                    btn.addEventListener("click", () => {
+                        selectedDay = day;
+                        daySelector.querySelectorAll(".day-btn").forEach(b => {
+                            const on = b === btn;
+                            b.classList.toggle("active", on);
+                            b.setAttribute("aria-selected", on ? "true" : "false");
+                        });
+                        renderAgenda();
+                    });
+                    daySelector.appendChild(btn);
+                });
+                daySelector.querySelectorAll(".day-btn").forEach(b => {
+                    if (b.textContent === initialDay) b.classList.add("active");
+                });
+
+                function renderAgenda() {
+                    agendaList.innerHTML = "";
+                    const todays = classes
+                        .filter(c => c.days.includes(selectedDay))
+                        .sort((a, b) => toMin(a.start) - toMin(b.start));
+
+                    if (todays.length === 0) {
+                        const empty = document.createElement("div");
+                        empty.className = "agenda-empty";
+                        empty.textContent = "No classes on " + selectedDay + ".";
+                        agendaList.appendChild(empty);
+                        return;
+                    }
+
+                    todays.forEach(c => {
+                        const item = document.createElement("div");
+                        item.className = "agenda-item";
+                        const isOnline = c.room.toUpperCase() === "ONLINE";
+                        item.innerHTML =
+                            '<div class="agenda-time">' + fmt(toMin(c.start)) +
+                            '<span class="agenda-end">to ' + fmt(toMin(c.end)) + '</span></div>' +
+                            '<div class="agenda-body">' +
+                                '<div class="agenda-code">' + c.code + '</div>' +
+                                '<div class="agenda-desc">' + c.desc + '</div>' +
+                                '<span class="agenda-room' + (isOnline ? ' online' : '') + '">' + c.room + '</span>' +
+                            '</div>';
+                        agendaList.appendChild(item);
+                    });
+                }
+
+                renderAgenda();
             }
         });
 
