@@ -327,6 +327,10 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                font-size: 16px;
+                padding: 4px 8px;
+                margin-right: 6px;
+                flex-shrink: 0;
             }
             aside {
                 position: fixed;
@@ -342,20 +346,61 @@
                 display: block;
             }
             header {
-                padding: 8px 12px;
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            header > div:first-child {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .header-brand-container {
+                height: 30px;
+                min-width: 0;
+            }
+            .header-logo-img {
+                height: 30px;
+                max-width: 100%;
+            }
+            .header-right {
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .notif-bell-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+            .notif-badge {
+                top: -3px;
+                right: -3px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+            .notif-dropdown {
+                position: fixed;
+                top: 52px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
             }
             .user-profile-badge {
                 min-width: unset;
-                max-width: 155px;
-                padding: 4px 8px;
-                gap: 6px;
+                max-width: none;
+                padding: 4px;
+                gap: 5px;
             }
             .user-avatar-img {
-                width: 24px;
-                height: 24px;
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
             }
             .user-dropdown {
                 left: auto;
+                right: 0;
                 min-width: 100%;
                 width: max-content;
             }
@@ -363,39 +408,117 @@
                 padding: 10px 12px;
             }
             .user-name {
-                font-size: 11px;
+                font-size: 10.5px;
+                white-space: nowrap;
             }
-            .header-right {
-                gap: 10px;
-            }
-            .notif-bell-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 17px;
+            .user-caret {
+                font-size: 10px;
             }
             .main-wrapper {
-                padding: 10px;
+                padding: 8px;
                 overflow-y: visible;
             }
             body {
                 height: auto !important;
-                overflow: auto !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
             }
             .page-body {
                 height: auto !important;
                 overflow: visible !important;
             }
+
+            /* Lock TOR table strictly to container width so Remarks never clips on right edge */
             .tor-table {
-                font-size: 9.5px;
+                table-layout: fixed;
+                width: 100%;
+                font-size: 8.5px;
             }
-            .tor-table th, .tor-table td {
-                padding: 8px 6px;
+            .tor-table th {
+                padding: 7px 2px;
+                font-size: 7.5px;
+                line-height: 1.2;
+            }
+            .tor-table th:nth-child(1) { width: 17% !important; }
+            .tor-table th:nth-child(2) { width: 42% !important; }
+            .tor-table th:nth-child(3) { width: 12% !important; }
+            .tor-table th:nth-child(4) { width: 11% !important; }
+            .tor-table th:nth-child(5) { width: 18% !important; }
+
+            .tor-table td {
+                padding: 6px 2px;
+                line-height: 1.25;
+            }
+            .tor-table td:nth-child(1),
+            .tor-table td:nth-child(2) {
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .tor-table td:nth-child(3),
+            .tor-table td:nth-child(4),
+            .tor-table td:nth-child(5) {
+                white-space: nowrap;
+            }
+            .semester-header-row {
+                font-size: 9.5px;
+                padding: 7px 6px;
+            }
+            .gwa-row td {
+                font-size: 8.5px;
+            }
+            .in-progress-badge {
+                font-size: 7px;
+                padding: 2px 3px;
+                letter-spacing: -0.2px;
             }
             .back-to-top-btn {
                 bottom: 16px;
                 right: 16px;
                 padding: 8px 14px;
                 font-size: 11px;
+            }
+        }
+
+        /* Extra-narrow screens (<= 380px) */
+        @media (max-width: 380px) {
+            header {
+                padding: 8px 8px;
+                gap: 4px;
+            }
+            .header-brand-container {
+                height: 26px;
+            }
+            .header-logo-img {
+                height: 26px;
+            }
+            .user-name {
+                font-size: 9.5px;
+                letter-spacing: 0;
+            }
+            .user-avatar-img {
+                width: 20px;
+                height: 20px;
+            }
+            .tor-table {
+                font-size: 7.5px;
+            }
+            .tor-table th {
+                padding: 6px 1px;
+                font-size: 6.8px;
+                letter-spacing: -0.2px;
+            }
+            .tor-table th:nth-child(1) { width: 17% !important; }
+            .tor-table th:nth-child(2) { width: 40% !important; }
+            .tor-table th:nth-child(3) { width: 13% !important; }
+            .tor-table th:nth-child(4) { width: 11% !important; }
+            .tor-table th:nth-child(5) { width: 19% !important; }
+
+            .tor-table td {
+                padding: 5px 1px;
+            }
+            .in-progress-badge {
+                font-size: 6.2px;
+                padding: 1.5px 2px;
             }
         }
     </style>

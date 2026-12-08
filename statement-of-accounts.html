@@ -354,7 +354,7 @@
         .btn-bdo { background: linear-gradient(to bottom, #003366, #002244); color: #ffffff; }
         .btn-bukas { background: #ffffff; color: #0072bc; border: 1px solid #cbd5e1; }
         .account-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; overflow: hidden; flex-shrink: 0; }
-        .table-wrapper { width: 100%; overflow-x: auto; }
+        .table-wrapper { width: 100%; overflow-x: hidden; }
         .accounts-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; }
         .accounts-table th { background-color: #f8fafc; color: #1e293b; text-align: left; padding: 12px 16px; border-bottom: 1px solid #cbd5e1; font-weight: bold; letter-spacing: 0.3px; word-wrap: break-word; }
         .accounts-table td { padding: 14px 16px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: middle; word-wrap: break-word; }
@@ -363,7 +363,7 @@
         .item-title { font-weight: bold; color: #0f172a; font-size: 12px; }
         .item-subtitle { font-size: 10.5px; color: #64748b; font-family: monospace; margin-top: 2px; }
         .col-details .item-subtitle { margin-top: 0; font-size: 11px; }
-        .mode-badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 4px; }
+        .mode-badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
         .mode-online { background: #e0f2fe; color: #0369a1; }
         .mode-onsite { background: #ede9fe; color: #5b21b6; }
         .channel-tag { display: inline-block; background: #f1f5f9; color: #334155; font-size: 9.5px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-bottom: 3px; }
@@ -372,6 +372,11 @@
         .fee-total-row td { font-weight: bold; font-size: 13px; color: #0e284f; background: #f1f5f9; border-top: 2px solid #cbd5e1; }
         .amount-charge { font-weight: bold; color: #1e293b; white-space: nowrap !important; }
         .amount-credit { font-weight: bold; color: #16a34a; white-space: nowrap !important; }
+        .history-summary-row { background-color: #f1f5f9; font-weight: bold; border-top: 2px solid #cbd5e1; }
+        .history-subtotal-row { background-color: #f8fafc; }
+        .history-ending-row { background-color: #f8fafc; font-weight: bold; border-top: 2px solid #cbd5e1; }
+        .history-summary-label { font-size: 13px; color: #0e284f; }
+        .history-ending-amount { font-size: 14px; color: #b91c1c; }
         footer { text-align: center; padding: 14px; font-size: 11px; color: #64748b; background: #ffffff; border-top: 1px solid #cbd5e1; flex-shrink: 0; margin-top: auto; }
 
         /* --- DRAGON PAY MODAL --- */
@@ -544,6 +549,10 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                font-size: 16px;
+                padding: 4px 8px;
+                margin-right: 6px;
+                flex-shrink: 0;
             }
             aside {
                 position: fixed;
@@ -559,20 +568,61 @@
                 display: block;
             }
             header {
-                padding: 8px 12px;
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            header > div:first-child {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .header-brand-container {
+                height: 30px;
+                min-width: 0;
+            }
+            .header-logo-img {
+                height: 30px;
+                max-width: 100%;
+            }
+            .header-right {
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .notif-bell-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+            .notif-badge {
+                top: -3px;
+                right: -3px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+            .notif-dropdown {
+                position: fixed;
+                top: 52px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
             }
             .user-profile-badge {
                 min-width: unset;
-                max-width: 155px;
-                padding: 4px 8px;
-                gap: 6px;
+                max-width: none;
+                padding: 4px;
+                gap: 5px;
             }
             .user-avatar-img {
-                width: 24px;
-                height: 24px;
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
             }
             .user-dropdown {
                 left: auto;
+                right: 0;
                 min-width: 100%;
                 width: max-content;
             }
@@ -580,35 +630,133 @@
                 padding: 10px 12px;
             }
             .user-name {
-                font-size: 11px;
+                font-size: 10.5px;
+                white-space: nowrap;
             }
-            .header-right {
-                gap: 10px;
-            }
-            .notif-bell-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 17px;
+            .user-caret {
+                font-size: 10px;
             }
             .main-wrapper {
-                padding: 12px;
+                padding: 10px;
             }
             body {
                 height: auto !important;
-                overflow: auto !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
             }
             .page-body {
                 height: auto !important;
                 overflow: visible !important;
             }
+            .balance-amount-primary {
+                font-size: 30px;
+            }
+            .balance-amount-secondary {
+                font-size: 24px;
+            }
+
+            /* Fit tables to mobile viewport without horizontal scroll or text collisions */
             .accounts-table {
-                font-size: 10.5px;
+                table-layout: auto;
+                font-size: 9.5px;
+            }
+            .accounts-table col {
+                width: auto !important;
             }
             .accounts-table th, .accounts-table td {
-                padding: 10px 12px;
+                padding: 8px 5px;
+            }
+            .accounts-table th {
+                font-size: 9px;
+                white-space: nowrap;
+            }
+            .payment-history-table th:nth-child(3),
+            .payment-history-table th:nth-child(5) {
+                white-space: normal;
+            }
+            .payment-history-table td:nth-child(1) {
+                white-space: nowrap;
+                font-size: 9px;
+            }
+            .payment-history-table td:nth-child(2) {
+                white-space: nowrap;
+            }
+            .mode-badge {
+                font-size: 8.5px;
+                padding: 2px 5px;
+            }
+            .item-title {
+                font-size: 9.5px;
+                line-height: 1.25;
+            }
+            .col-details .item-subtitle {
+                font-size: 8.5px;
+                line-height: 1.25;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .channel-tag {
+                font-size: 8px;
+                padding: 1px 4px;
+            }
+            .history-summary-label {
+                font-size: 10.5px;
+            }
+            .history-ending-amount {
+                font-size: 11px;
             }
             .dp-section-body {
                 padding: 18px 24px;
+            }
+        }
+
+        /* Extra-narrow screens (<= 380px) */
+        @media (max-width: 380px) {
+            header {
+                padding: 8px 8px;
+                gap: 4px;
+            }
+            .header-brand-container {
+                height: 26px;
+            }
+            .header-logo-img {
+                height: 26px;
+            }
+            .user-name {
+                font-size: 9.5px;
+                letter-spacing: 0;
+            }
+            .user-avatar-img {
+                width: 20px;
+                height: 20px;
+            }
+            .accounts-table {
+                font-size: 8.5px;
+            }
+            .accounts-table th, .accounts-table td {
+                padding: 6px 3px;
+            }
+            .accounts-table th {
+                font-size: 8px;
+            }
+            .payment-history-table td:nth-child(1) {
+                font-size: 8px;
+            }
+            .mode-badge {
+                font-size: 7.5px;
+                padding: 2px 4px;
+            }
+            .item-title {
+                font-size: 8.5px;
+            }
+            .col-details .item-subtitle {
+                font-size: 7.5px;
+            }
+            .history-summary-label {
+                font-size: 9.5px;
+            }
+            .history-ending-amount {
+                font-size: 10px;
             }
         }
     </style>
@@ -841,7 +989,7 @@
             <div class="account-card">
                 <div class="card-header-bar"><span>📃</span> Payment History</div>
                 <div class="table-wrapper">
-                    <table class="accounts-table">
+                    <table class="accounts-table payment-history-table">
                         <colgroup>
                             <col style="width: 15%;">
                             <col style="width: 10%;">
@@ -860,30 +1008,30 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td>08/07/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">10:30 AM</span></td>
+                                <td>08/07/2026 <span style="color: #64748b; font-size: 9px; display: block; margin-top: 2px;">10:30 AM</span></td>
                                 <td><span class="mode-badge mode-online">Online</span></td>
                                 <td><div class="item-title">Payment via Dragonpay</div></td>
                                 <td class="col-details"><span class="channel-tag">DRAGONPAY</span><div class="item-subtitle">Ref: DSAM1260806-BLDAUNPFGSS (JV100040)</div></td>
                                 <td class="text-right amount-credit">(8,755.00)</td>
                             </tr>
                             <tr>
-                                <td>10/23/2026 <span style="color: #64748b; font-size: 10px; display: block; margin-top: 2px;">02:15 PM</span></td>
+                                <td>10/23/2026 <span style="color: #64748b; font-size: 9px; display: block; margin-top: 2px;">02:15 PM</span></td>
                                 <td><span class="mode-badge mode-onsite">Onsite</span></td>
                                 <td><div class="item-title">Payment Applied</div></td>
                                 <td class="col-details"><span class="item-subtitle">DSAM261014-BYD4X66GEH76 (JV101076)</span></td>
                                 <td class="text-right amount-credit">(13,020.00)</td>
                             </tr>
-                            <tr style="background-color: #f1f5f9; font-weight: bold; border-top: 2px solid #cbd5e1;">
-                                <td colspan="4"><div class="item-title" style="font-size: 13px; color: #0e284f;">TOTAL PAYMENTS</div></td>
+                            <tr class="history-summary-row">
+                                <td colspan="4"><div class="item-title history-summary-label">TOTAL PAYMENTS</div></td>
                                 <td class="text-right amount-credit">(₱ 21,775.00)</td>
                             </tr>
-                            <tr style="background-color: #f8fafc;">
+                            <tr class="history-subtotal-row">
                                 <td colspan="4"><div class="item-title">Total Charges (this semester)</div></td>
                                 <td class="text-right amount-charge">₱ 26,449.00</td>
                             </tr>
-                            <tr style="background-color: #f8fafc; font-weight: bold; border-top: 2px solid #cbd5e1;">
-                                <td colspan="4"><div class="item-title" style="font-size: 13px; color: #0e284f;">ENDING BALANCE</div></td>
-                                <td class="text-right amount-charge" style="font-size: 14px; color: #b91c1c;">₱ 4,674.00</td>
+                            <tr class="history-ending-row">
+                                <td colspan="4"><div class="item-title history-summary-label">ENDING BALANCE</div></td>
+                                <td class="text-right amount-charge history-ending-amount">₱ 4,674.00</td>
                             </tr>
                         </tbody>
                     </table>

@@ -611,20 +611,49 @@
 
         /* --- MOBILE RESPONSIVE MEDIA QUERY & OVERLAY --- */
         @media (max-width: 900px) {
-            .mobile-menu-toggle { display: flex; align-items: center; justify-content: center; }
+            .mobile-menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                padding: 4px 8px;
+                margin-right: 6px;
+                flex-shrink: 0;
+            }
             aside { position: fixed; top: 0; left: -260px; height: 100vh; z-index: 100; }
             aside.mobile-open { left: 0; }
             .sidebar-overlay.active { display: block; }
-            header { padding: 8px 12px; }
-            .user-profile-badge { min-width: unset; max-width: 155px; padding: 4px 8px; gap: 6px; }
-            .user-avatar-img { width: 24px; height: 24px; }
-            .user-dropdown { left: auto; min-width: 100%; width: max-content; }
+            header { padding: 8px 10px; gap: 6px; }
+            header > div:first-child { min-width: 0; flex: 1 1 auto; }
+            .header-brand-container { height: 30px; min-width: 0; }
+            .header-logo-img { height: 30px; max-width: 100%; }
+            .header-right { gap: 4px; flex-shrink: 0; }
+            .notif-bell-btn { width: 30px; height: 30px; font-size: 16px; }
+            .notif-badge {
+                top: -3px;
+                right: -3px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+            .notif-dropdown {
+                position: fixed;
+                top: 52px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
+            }
+            .user-profile-badge { min-width: unset; max-width: none; padding: 4px; gap: 5px; }
+            .user-avatar-img { width: 22px; height: 22px; flex-shrink: 0; }
+            .user-dropdown { left: auto; right: 0; min-width: 100%; width: max-content; }
             .user-dropdown-item { padding: 10px 12px; }
-            .user-name { font-size: 11px; }
-            .header-right { gap: 10px; }
-            .notif-bell-btn { width: 36px; height: 36px; font-size: 17px; }
+            .user-name { font-size: 10.5px; white-space: nowrap; }
+            .user-caret { font-size: 10px; }
             .main-wrapper { padding: 12px; }
-            body { height: auto !important; overflow: auto !important; }
+            body { height: auto !important; overflow-y: auto !important; overflow-x: hidden !important; }
             .page-body { height: auto !important; overflow: visible !important; }
             .info-label { width: 130px; }
             .info-control .sticks-input { flex: 0 0 110px; }
@@ -634,6 +663,14 @@
             .medical-tab.active { border-left-color: transparent; border-top-color: var(--navy-primary); }
             .form-grid { grid-template-columns: 1fr !important; }
             .form-group.full-width { grid-column: span 1 !important; }
+        }
+
+        @media (max-width: 390px) {
+            header { padding: 8px 8px; gap: 4px; }
+            .header-brand-container { height: 26px; }
+            .header-logo-img { height: 26px; }
+            .user-name { font-size: 9.5px; letter-spacing: 0; }
+            .user-avatar-img { width: 20px; height: 20px; }
         }
     </style>
 </head>

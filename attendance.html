@@ -458,13 +458,13 @@
             background-color: #f8fafc;
         }
 
-        /* Explicit Column Widths for Perfect Proportional Fit */
-        .col-check { width: 12%; text-align: center; }
-        .col-date { width: 20%; }
+        /* Explicit Column Widths for Desktop Fit */
+        .col-check { width: 10%; text-align: center; }
+        .col-date { width: 19%; }
         .col-dropped { width: 18%; }
         .col-claimed { width: 18%; }
-        .col-remarks { width: 20%; }
-        .col-type { width: 12%; text-align: center; }
+        .col-remarks { width: 21%; }
+        .col-type { width: 14%; text-align: center; }
 
         .attendance-table th.col-check, .attendance-table td.col-check,
         .attendance-table th.col-type, .attendance-table td.col-type {
@@ -507,6 +507,7 @@
             font-size: 9.5px;
             font-weight: bold;
             display: inline-block;
+            white-space: nowrap;
         }
 
         .badge-late {
@@ -517,6 +518,7 @@
             font-size: 9.5px;
             font-weight: bold;
             display: inline-block;
+            white-space: nowrap;
         }
 
         .table-action-footer {
@@ -524,6 +526,8 @@
             padding: 10px 14px;
             border-top: 1px solid #cbd5e1;
             display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             justify-content: flex-start;
             align-items: center;
         }
@@ -538,6 +542,8 @@
             font-weight: bold;
             cursor: pointer;
             transition: background 0.2s;
+            text-align: left;
+            line-height: 1.3;
         }
 
         .submit-reason-btn:hover {
@@ -820,7 +826,6 @@
         .select-hint {
             color: #dc2626;
             font-size: 11px;
-            margin-left: 10px;
         }
 
         .toast {
@@ -851,6 +856,10 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                font-size: 16px;
+                padding: 4px 8px;
+                margin-right: 6px;
+                flex-shrink: 0;
             }
             aside {
                 position: fixed;
@@ -866,20 +875,61 @@
                 display: block;
             }
             header {
-                padding: 8px 12px;
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            header > div:first-child {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .header-brand-container {
+                height: 30px;
+                min-width: 0;
+            }
+            .header-logo-img {
+                height: 30px;
+                max-width: 100%;
+            }
+            .header-right {
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .notif-bell-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+            .notif-badge {
+                top: -3px;
+                right: -3px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+            .notif-dropdown {
+                position: fixed;
+                top: 52px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
             }
             .user-profile-badge {
                 min-width: unset;
-                max-width: 155px;
-                padding: 4px 8px;
-                gap: 6px;
+                max-width: none;
+                padding: 4px;
+                gap: 5px;
             }
             .user-avatar-img {
-                width: 24px;
-                height: 24px;
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
             }
             .user-dropdown {
                 left: auto;
+                right: 0;
                 min-width: 100%;
                 width: max-content;
             }
@@ -887,24 +937,98 @@
                 padding: 10px 12px;
             }
             .user-name {
-                font-size: 11px;
+                font-size: 10.5px;
+                white-space: nowrap;
             }
-            .header-right {
-                gap: 10px;
-            }
-            .notif-bell-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 17px;
+            .user-caret {
+                font-size: 10px;
             }
             .main-wrapper {
                 padding: 10px !important;
             }
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            /* Dynamic auto layout on mobile so badges & dates never clip */
             .attendance-table {
+                table-layout: auto;
                 font-size: 9px !important;
             }
-            .attendance-table th, .attendance-table td {
-                padding: 8px 4px !important;
+            .attendance-table col {
+                width: auto !important;
+            }
+            .attendance-table th,
+            .attendance-table td {
+                padding: 7px 3px !important;
+            }
+            .attendance-table th {
+                white-space: nowrap;
+            }
+            .col-check,
+            .col-date,
+            .col-dropped,
+            .col-claimed,
+            .col-type {
+                width: auto;
+                white-space: nowrap;
+            }
+            .col-remarks {
+                width: auto;
+                white-space: normal;
+                word-break: break-word;
+            }
+            .row-action-cell {
+                gap: 2px;
+            }
+            .threshold-badge,
+            .threshold-placeholder {
+                font-size: 8.5px;
+            }
+            .badge-absent,
+            .badge-late {
+                padding: 2px 5px;
+                font-size: 8.5px;
+            }
+        }
+
+        /* Extra-narrow screens (<= 380px) */
+        @media (max-width: 380px) {
+            header {
+                padding: 8px 8px;
+                gap: 4px;
+            }
+            .header-brand-container {
+                height: 26px;
+            }
+            .header-logo-img {
+                height: 26px;
+            }
+            .user-name {
+                font-size: 9.5px;
+                letter-spacing: 0;
+            }
+            .user-avatar-img {
+                width: 20px;
+                height: 20px;
+            }
+            .attendance-table {
+                font-size: 8px !important;
+            }
+            .attendance-table th,
+            .attendance-table td {
+                padding: 6px 2px !important;
+            }
+            .badge-absent,
+            .badge-late {
+                padding: 2px 4px;
+                font-size: 8px;
+            }
+            .row-action-cell input[type="checkbox"] {
+                width: 12px;
+                height: 12px;
             }
         }
     </style>

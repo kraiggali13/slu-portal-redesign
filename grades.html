@@ -359,6 +359,10 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                font-size: 16px;
+                padding: 4px 8px;
+                margin-right: 6px;
+                flex-shrink: 0;
             }
             aside {
                 position: fixed;
@@ -374,20 +378,61 @@
                 display: block;
             }
             header {
-                padding: 8px 12px;
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            header > div:first-child {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .header-brand-container {
+                height: 30px;
+                min-width: 0;
+            }
+            .header-logo-img {
+                height: 30px;
+                max-width: 100%;
+            }
+            .header-right {
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .notif-bell-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+            .notif-badge {
+                top: -3px;
+                right: -3px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+            .notif-dropdown {
+                position: fixed;
+                top: 52px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
             }
             .user-profile-badge {
                 min-width: unset;
-                max-width: 155px;
-                padding: 4px 8px;
-                gap: 6px;
+                max-width: none;
+                padding: 4px;
+                gap: 5px;
             }
             .user-avatar-img {
-                width: 24px;
-                height: 24px;
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
             }
             .user-dropdown {
                 left: auto;
+                right: 0;
                 min-width: 100%;
                 width: max-content;
             }
@@ -395,32 +440,113 @@
                 padding: 10px 12px;
             }
             .user-name {
-                font-size: 11px;
+                font-size: 10.5px;
+                white-space: nowrap;
             }
-            .header-right {
-                gap: 10px;
-            }
-            .notif-bell-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 17px;
+            .user-caret {
+                font-size: 10px;
             }
             .main-wrapper {
-                padding: 10px;
+                padding: 8px;
             }
             body {
                 height: auto !important;
-                overflow: auto !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
             }
             .page-body {
                 height: auto !important;
                 overflow: visible !important;
             }
-            .grades-table {
-                font-size: 9.5px;
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 14px;
             }
-            .grades-table th, .grades-table td {
-                padding: 8px 6px;
+
+            /* Fit all 10 columns cleanly inside mobile viewport without horizontal scroll or overlap */
+            .grades-table {
+                table-layout: auto;
+                font-size: 8px;
+            }
+            .grades-table th {
+                width: auto !important;
+                padding: 6px 2px;
+                font-size: 7px;
+                line-height: 1.15;
+                word-break: break-word;
+            }
+            .grades-table td {
+                padding: 6px 2px;
+                line-height: 1.2;
+            }
+            .grades-table td:nth-child(1),
+            .grades-table td:nth-child(4),
+            .grades-table td:nth-child(5),
+            .grades-table td:nth-child(6),
+            .grades-table td:nth-child(7),
+            .grades-table td:nth-child(8) {
+                white-space: nowrap;
+            }
+            .grades-table td:nth-child(2) {
+                word-break: break-word;
+            }
+            .grades-table td:nth-child(3) {
+                word-break: break-word;
+                overflow-wrap: break-word;
+            }
+            .info-btn {
+                font-size: 11px;
+            }
+            .eval-done,
+            .eval-view,
+            .eval-note {
+                font-size: 7.5px;
+                line-height: 1.2;
+            }
+            .eval-note a {
+                white-space: normal;
+            }
+        }
+
+        /* Extra-narrow screens (<= 390px) */
+        @media (max-width: 390px) {
+            header {
+                padding: 8px 8px;
+                gap: 4px;
+            }
+            .header-brand-container {
+                height: 26px;
+            }
+            .header-logo-img {
+                height: 26px;
+            }
+            .user-name {
+                font-size: 9.5px;
+                letter-spacing: 0;
+            }
+            .user-avatar-img {
+                width: 20px;
+                height: 20px;
+            }
+            .grades-table {
+                font-size: 7.2px;
+            }
+            .grades-table th {
+                padding: 5px 1.5px;
+                font-size: 6.3px;
+                letter-spacing: -0.2px;
+            }
+            .grades-table td {
+                padding: 5px 1.5px;
+            }
+            .info-btn {
+                font-size: 10px;
+            }
+            .eval-done,
+            .eval-view,
+            .eval-note {
+                font-size: 7px;
             }
         }
     </style>

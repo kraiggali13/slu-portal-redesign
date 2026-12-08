@@ -513,6 +513,10 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                font-size: 16px;
+                padding: 4px 8px;
+                margin-right: 6px;
+                flex-shrink: 0;
             }
             aside {
                 position: fixed;
@@ -528,20 +532,61 @@
                 display: block;
             }
             header {
-                padding: 8px 12px;
+                padding: 8px 10px;
+                gap: 6px;
+            }
+            header > div:first-child {
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .header-brand-container {
+                height: 30px;
+                min-width: 0;
+            }
+            .header-logo-img {
+                height: 30px;
+                max-width: 100%;
+            }
+            .header-right {
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .notif-bell-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+            .notif-badge {
+                top: -3px;
+                right: -3px;
+                min-width: 14px;
+                height: 14px;
+                padding: 0 3px;
+                font-size: 9px;
+                line-height: 14px;
+            }
+            .notif-dropdown {
+                position: fixed;
+                top: 52px;
+                left: 10px;
+                right: 10px;
+                width: auto;
+                max-width: none;
             }
             .user-profile-badge {
                 min-width: unset;
-                max-width: 155px;
-                padding: 4px 8px;
-                gap: 6px;
+                max-width: none;
+                padding: 4px;
+                gap: 5px;
             }
             .user-avatar-img {
-                width: 24px;
-                height: 24px;
+                width: 22px;
+                height: 22px;
+                flex-shrink: 0;
             }
             .user-dropdown {
                 left: auto;
+                right: 0;
                 min-width: 100%;
                 width: max-content;
             }
@@ -549,44 +594,56 @@
                 padding: 10px 12px;
             }
             .user-name {
-                font-size: 11px;
+                font-size: 10.5px;
+                white-space: nowrap;
             }
-            .header-right {
-                gap: 10px;
-            }
-            .notif-bell-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 17px;
+            .user-caret {
+                font-size: 10px;
             }
             .main-wrapper {
                 padding: 8px;
             }
             body {
                 height: auto !important;
-                overflow: auto !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
             }
             .page-body {
                 height: auto !important;
                 overflow: visible !important;
             }
-            /* Fit tables completely within mobile viewport without horizontal scrolling */
+
+            /* Top Class Schedule table fit to mobile screen */
             .courses-table {
-                font-size: 9px;
+                font-size: 8px;
             }
             .courses-table th, .courses-table td {
-                padding: 5px 6px;
+                padding: 5px 3px;
+                word-break: break-word;
             }
+            .courses-table th:nth-child(1),
+            .courses-table td:nth-child(1),
+            .courses-table th:nth-child(4),
+            .courses-table td:nth-child(4),
+            .courses-table th:nth-child(6),
+            .courses-table td:nth-child(6),
+            .courses-table th:nth-child(7),
+            .courses-table td:nth-child(7) {
+                white-space: nowrap;
+            }
+
+            /* Weekly View: taller hour rows + compact single-line time so course & room never clip */
             .weekly-table {
-                --row-h: 38px;
+                --row-h: 54px;
                 font-size: 9.5px;
             }
             .weekly-table th {
                 font-size: 9.5px;
+                height: 32px;
             }
             .weekly-table th:first-child,
             .weekly-table td.time-col {
-                width: 40px;
+                width: 36px;
             }
             .weekly-table td.time-col {
                 font-size: 8.5px;
@@ -594,11 +651,64 @@
             .class-block {
                 left: 1px;
                 right: 1px;
-                font-size: 10.5px;
-                padding: 3px 4px;
+                padding: 2px 3px;
+                font-size: 8.5px;
+                line-height: 1.15;
+                word-break: break-word;
             }
             .class-time {
+                font-size: 7.5px;
+                line-height: 1.1;
+                margin-bottom: 1px;
+                white-space: nowrap;
+                letter-spacing: -0.2px;
+            }
+        }
+
+        /* Extra-narrow screens (<= 400px) */
+        @media (max-width: 400px) {
+            header {
+                padding: 8px 8px;
+                gap: 4px;
+            }
+            .header-brand-container {
+                height: 26px;
+            }
+            .header-logo-img {
+                height: 26px;
+            }
+            .user-name {
                 font-size: 9.5px;
+                letter-spacing: 0;
+            }
+            .user-avatar-img {
+                width: 20px;
+                height: 20px;
+            }
+            .courses-table {
+                font-size: 7.5px;
+            }
+            .courses-table th, .courses-table td {
+                padding: 4px 2px;
+            }
+            .weekly-table {
+                --row-h: 58px;
+            }
+            .weekly-table th:first-child,
+            .weekly-table td.time-col {
+                width: 32px;
+            }
+            .weekly-table td.time-col {
+                font-size: 8px;
+            }
+            .class-block {
+                padding: 2px 2px;
+                font-size: 8px;
+                line-height: 1.12;
+            }
+            .class-time {
+                font-size: 7px;
+                letter-spacing: -0.3px;
             }
         }
     </style>
