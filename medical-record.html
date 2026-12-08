@@ -635,6 +635,43 @@
             .form-grid { grid-template-columns: 1fr !important; }
             .form-group.full-width { grid-column: span 1 !important; }
         }
+
+        /* --- MOBILE: scrollable tab strip with edge fade (<= 900px) --- */
+        @media (max-width: 900px) {
+            .medical-tabs {
+                scroll-snap-type: x proximity;
+                scrollbar-width: none;
+                -webkit-mask-image: linear-gradient(to right, #000 78%, rgba(0,0,0,0.25) 94%, transparent);
+                mask-image: linear-gradient(to right, #000 78%, rgba(0,0,0,0.25) 94%, transparent);
+            }
+            .medical-tabs::-webkit-scrollbar { display: none; }
+            .medical-tab { scroll-snap-align: start; }
+        }
+
+        /* --- MOBILE: form rows wrap, full-width update buttons (<= 600px) --- */
+        @media (max-width: 600px) {
+            .info-row {
+                flex-wrap: wrap;
+                row-gap: 4px;
+            }
+            .info-label {
+                width: 130px;
+            }
+            .info-control {
+                flex: 1 1 150px;
+                flex-wrap: wrap;
+                row-gap: 4px;
+            }
+            .info-control .sticks-input {
+                flex: 1 1 80px;
+                min-width: 0;
+            }
+            .form-actions .update-btn,
+            .update-bar .add-record-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
     </style>
     <link rel="stylesheet" href="res/mobile.css">
     <script src="res/mobile.js" defer></script>
@@ -1356,6 +1393,20 @@
                 if (target) { e.preventDefault(); activateTab(target, true); }
             });
         });
+
+        // Keep the active tab visible inside the horizontal strip on small screens
+        function scrollActiveTabIntoView() {
+            if (!window.matchMedia('(max-width: 900px)').matches) return;
+            const activeTab = document.querySelector('.medical-tab.active');
+            if (activeTab) {
+                activeTab.scrollIntoView({ inline: 'center', block: 'nearest' });
+            }
+        }
+        if (document.readyState === 'complete') {
+            scrollActiveTabIntoView();
+        } else {
+            window.addEventListener('load', scrollActiveTabIntoView);
+        }
 
         // --- Header menus ---
         const notifBtn = document.getElementById('notifBtn');

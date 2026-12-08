@@ -398,6 +398,28 @@
                 font-size: 11px;
             }
         }
+
+        /* --- MOBILE: keep the wide transcript table reachable by swipe --- */
+        .scroll-hint {
+            display: none;
+            text-align: center;
+            font-size: 11.5px;
+            color: #64748b;
+            padding: 8px 0 10px;
+        }
+
+        @media (max-width: 767px) {
+            .tor-table {
+                min-width: 600px;
+                font-size: 12px;
+            }
+            .tor-table th, .tor-table td {
+                padding: 9px 8px;
+            }
+            .scroll-hint {
+                display: block;
+            }
+        }
     </style>
     <link rel="stylesheet" href="res/mobile.css">
     <script src="res/mobile.js" defer></script>
@@ -579,6 +601,7 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="scroll-hint">&#8249; Swipe to see all columns &#8250;</div>
             </div>
 
             <footer>
@@ -589,7 +612,7 @@
 
     <!-- Floating Back to Top Button -->
     <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top">
-        &#8593; Back to Top
+        &#8593; <span class="btt-label">Back to Top</span>
     </button>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
