@@ -907,6 +907,125 @@
                 padding: 8px 4px !important;
             }
         }
+
+        /* --- MOBILE CARD ROWS (<= 600px) ---
+           Each attendance row becomes a two-line card:
+           line 1 = checkbox/marker + date + type badge
+           line 2 = remarks / dropped / claimed as label:value pairs   */
+        @media (max-width: 600px) {
+            .attendance-table-wrapper {
+                overflow-x: visible;
+            }
+
+            .attendance-table {
+                font-size: 12.5px !important;
+            }
+
+            .attendance-table colgroup,
+            .attendance-table thead {
+                display: none;
+            }
+
+            .attendance-table,
+            .attendance-table tbody {
+                display: block;
+                width: 100%;
+            }
+
+            .attendance-table tbody tr {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                column-gap: 8px;
+                row-gap: 4px;
+                padding: 10px 12px;
+                margin-bottom: 10px;
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+                background: #ffffff;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            }
+
+            .attendance-table td {
+                display: block;
+                width: auto;
+                padding: 2px 0 !important;
+                border-bottom: none;
+                vertical-align: baseline;
+            }
+
+            /* consistent checkbox/marker column on every row */
+            .attendance-table td.col-check {
+                flex: 0 0 58px;
+                order: 1;
+                padding-right: 4px !important;
+            }
+
+            .attendance-table td.col-check .row-action-cell {
+                justify-content: flex-start;
+            }
+
+            .attendance-table td.col-date {
+                flex: 1 1 auto;
+                order: 2;
+                font-weight: bold;
+                white-space: nowrap;
+            }
+
+            .attendance-table td.col-type {
+                flex: 0 0 auto;
+                order: 3;
+                text-align: right;
+            }
+
+            .attendance-table td.col-remarks {
+                flex: 1 1 100%;
+                order: 4;
+            }
+
+            .attendance-table td.col-dropped,
+            .attendance-table td.col-claimed {
+                flex: 1 1 45%;
+                order: 5;
+                min-width: 0;
+            }
+
+            /* hide cells that have no data */
+            .attendance-table td.col-remarks:empty,
+            .attendance-table td.col-dropped:empty,
+            .attendance-table td.col-claimed:empty {
+                display: none;
+            }
+
+            .attendance-table td.col-remarks::before,
+            .attendance-table td.col-dropped::before,
+            .attendance-table td.col-claimed::before {
+                content: attr(data-label) ": ";
+                font-weight: bold;
+                color: #64748b;
+                font-size: 11px;
+            }
+
+            .badge-absent,
+            .badge-late {
+                font-size: 11px;
+            }
+
+            .threshold-badge,
+            .threshold-placeholder {
+                font-size: 11px;
+            }
+
+            .table-action-footer {
+                padding: 10px 12px;
+            }
+
+            .submit-reason-btn {
+                width: 100%;
+                padding: 12px 14px;
+                font-size: 12.5px;
+            }
+        }
     </style>
     <link rel="stylesheet" href="res/mobile.css">
     <script src="res/mobile.js" defer></script>
@@ -1420,6 +1539,17 @@
             }
             closeModal();
             showToast('Explanation submitted.');
+        });
+
+        // Mobile card rows: copy each column's header text onto its cells so
+        // CSS can render "Label: value" pairs on the second line.
+        document.querySelectorAll('.attendance-table').forEach(table => {
+            const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+            table.querySelectorAll('tbody tr').forEach(tr => {
+                Array.from(tr.children).forEach((td, i) => {
+                    if (heads[i]) td.dataset.label = heads[i];
+                });
+            });
         });
 
         // Keep the summary cards in sync with the rows in the tables below
