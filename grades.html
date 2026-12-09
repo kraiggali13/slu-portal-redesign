@@ -463,21 +463,42 @@
                 gap: 10px;
                 margin-bottom: 14px;
             }
+            .card-header-bar {
+                font-size: 12px;
+                padding: 8px 10px;
+            }
 
-            /* Fit all 10 columns cleanly inside mobile viewport without horizontal scroll or overlap */
+            /* Fit all 10 columns cleanly inside mobile viewport without horizontal scroll or broken words */
+            .table-wrapper {
+                overflow-x: hidden;
+            }
             .grades-table {
-                table-layout: auto;
-                font-size: 8px;
+                table-layout: fixed;
+                width: 100%;
+                font-size: 7.5px;
             }
             .grades-table th {
-                width: auto !important;
-                padding: 6px 2px;
-                font-size: 7px;
-                line-height: 1.15;
-                word-break: break-word;
+                padding: 6px 1px;
+                font-size: 6.5px;
+                line-height: 1.2;
+                white-space: normal;
+                word-break: normal;
+                overflow-wrap: normal;
+                hyphens: none;
             }
+            .grades-table th:nth-child(1) { width: 8% !important; }
+            .grades-table th:nth-child(2) { width: 10% !important; }
+            .grades-table th:nth-child(3) { width: 20% !important; }
+            .grades-table th:nth-child(4) { width: 6.5% !important; }
+            .grades-table th:nth-child(5) { width: 7.5% !important; }
+            .grades-table th:nth-child(6) { width: 9% !important; }
+            .grades-table th:nth-child(7) { width: 7% !important; }
+            .grades-table th:nth-child(8) { width: 7.5% !important; }
+            .grades-table th:nth-child(9) { width: 9.5% !important; }
+            .grades-table th:nth-child(10) { width: 15% !important; }
+
             .grades-table td {
-                padding: 6px 2px;
+                padding: 6px 1px;
                 line-height: 1.2;
             }
             .grades-table td:nth-child(1),
@@ -488,11 +509,9 @@
             .grades-table td:nth-child(8) {
                 white-space: nowrap;
             }
-            .grades-table td:nth-child(2) {
-                word-break: break-word;
-            }
+            .grades-table td:nth-child(2),
             .grades-table td:nth-child(3) {
-                word-break: break-word;
+                word-break: normal;
                 overflow-wrap: break-word;
             }
             .info-btn {
@@ -501,7 +520,7 @@
             .eval-done,
             .eval-view,
             .eval-note {
-                font-size: 7.5px;
+                font-size: 6.8px;
                 line-height: 1.2;
             }
             .eval-note a {
@@ -529,16 +548,20 @@
                 width: 20px;
                 height: 20px;
             }
+            .card-header-bar {
+                font-size: 11px;
+                padding: 8px 8px;
+            }
             .grades-table {
-                font-size: 7.2px;
+                font-size: 6.8px;
             }
             .grades-table th {
-                padding: 5px 1.5px;
-                font-size: 6.3px;
-                letter-spacing: -0.2px;
+                padding: 5px 0.5px;
+                font-size: 5.5px;
+                letter-spacing: -0.25px;
             }
             .grades-table td {
-                padding: 5px 1.5px;
+                padding: 5px 0.5px;
             }
             .info-btn {
                 font-size: 10px;
@@ -546,7 +569,7 @@
             .eval-done,
             .eval-view,
             .eval-note {
-                font-size: 7px;
+                font-size: 6px;
             }
         }
     </style>
